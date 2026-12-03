@@ -100,18 +100,6 @@ def muat_data():
     }
 
 
-def input_tanggal(pesan, default=None):
-    """Meminta input tanggal YYYY-MM-DD. Kosong = default. Tidak valid -> None."""
-    teks = input(pesan).strip()
-    if not teks and default is not None:
-        return default
-    try:
-        return datetime.strptime(teks, "%Y-%m-%d").date()
-    except ValueError:
-        print("Format tanggal tidak valid. Gunakan format YYYY-MM-DD.")
-        return None
-
-
 # ---------------------------------------------------------------
 # Inti laporan
 # ---------------------------------------------------------------
@@ -189,19 +177,6 @@ def tampilkan_laporan(judul, data, transaksi):
 # ---------------------------------------------------------------
 # Pilihan laporan
 # ---------------------------------------------------------------
-def laporan_harian():
-    tanggal = input_tanggal("Masukkan tanggal (YYYY-MM-DD, kosongkan = hari ini): ", date.today())
-    if tanggal is None:
-        return
-
-    data = muat_data()
-    if data is None:
-        return
-
-    transaksi = [t for t in data['pembayaran'] if t['tanggal'] == tanggal]
-    tampilkan_laporan(f"LAPORAN PENDAPATAN HARIAN - {tanggal.strftime('%d-%m-%Y')}", data, transaksi)
-
-
 def laporan_bulanan():
     bulan_ini = date.today().strftime('%Y-%m')
     teks = input(f"Masukkan bulan (YYYY-MM, kosongkan = {bulan_ini}): ").strip() or bulan_ini
@@ -221,29 +196,6 @@ def laporan_bulanan():
         if t['tanggal'] and t['tanggal'].year == bulan.year and t['tanggal'].month == bulan.month
     ]
     tampilkan_laporan(f"LAPORAN PENDAPATAN BULANAN - {bulan.strftime('%m-%Y')}", data, transaksi)
-
-
-def laporan_periode():
-    awal = input_tanggal("Masukkan tanggal awal  (YYYY-MM-DD): ")
-    if awal is None:
-        return
-    akhir = input_tanggal("Masukkan tanggal akhir (YYYY-MM-DD): ")
-    if akhir is None:
-        return
-
-    if awal > akhir:
-        print("Tanggal awal tidak boleh lebih besar dari tanggal akhir.")
-        return
-
-    data = muat_data()
-    if data is None:
-        return
-
-    transaksi = [t for t in data['pembayaran'] if t['tanggal'] and awal <= t['tanggal'] <= akhir]
-    tampilkan_laporan(
-        f"LAPORAN PENDAPATAN {awal.strftime('%d-%m-%Y')} s/d {akhir.strftime('%d-%m-%Y')}",
-        data, transaksi
-    )
 
 
 def laporan_keseluruhan():
@@ -302,25 +254,19 @@ def laporan_tagihan_belum_lunas():
 def menu_laporan():
     while True:
         print("\n--- Menu Laporan Pendapatan ---")
-        print("1. Laporan Harian")
-        print("2. Laporan Bulanan")
-        print("3. Laporan Per Periode")
-        print("4. Laporan Keseluruhan")
-        print("5. Pemesanan Belum Lunas")
-        print("6. Kembali ke Menu Utama")
+        print("1. Laporan Bulanan")
+        print("2. Laporan Keseluruhan")
+        print("3. Pemesanan Belum Lunas")
+        print("4. Kembali ke Menu Utama")
         sub_pilihan = input("Pilih menu: ").strip()
 
         if sub_pilihan == '1':
-            laporan_harian()
-        elif sub_pilihan == '2':
             laporan_bulanan()
-        elif sub_pilihan == '3':
-            laporan_periode()
-        elif sub_pilihan == '4':
+        elif sub_pilihan == '2':
             laporan_keseluruhan()
-        elif sub_pilihan == '5':
+        elif sub_pilihan == '3':
             laporan_tagihan_belum_lunas()
-        elif sub_pilihan == '6':
+        elif sub_pilihan == '4':
             break
         else:
-            print("Pilihan tidak valid, silakan masukkan angka 1-6.")
+            print("Pilihan tidak valid, silakan masukkan angka 1-4.")
