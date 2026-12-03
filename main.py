@@ -38,4 +38,4 @@ def menu_utama():
 if __name__ == "__main__":
     menu_utama()
 
-#fiqri sayang bagja
+#Alghi sayang enza
