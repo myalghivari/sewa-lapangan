@@ -37,5 +37,3 @@ def menu_utama():
 
 if __name__ == "__main__":
     menu_utama()
-
-#Alghi sayang enza

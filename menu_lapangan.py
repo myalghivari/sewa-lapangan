@@ -3,7 +3,6 @@ import os
 
 FILE_NAME = "data_lapangan.xlsx"
 
-#bagja gemoy
 # Fungsi untuk membuat sheet jika belum ada
 def create_sheet_if_not_exists(workbook, sheet_name, header=None):
     if sheet_name not in workbook.sheetnames:
