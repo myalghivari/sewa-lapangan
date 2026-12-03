@@ -2,6 +2,7 @@ from menu_lapangan import menu_lapangan
 from menu_pemesanan import menu_pemesanan
 from menu_pembayaran import menu_pembayaran
 from menu_penyewaan import menu_penyewaan
+from menu_laporan import menu_laporan
 
 def menu_utama():
     while True:
